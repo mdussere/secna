@@ -1,17 +1,38 @@
 # Intent — Graph-to-Vec
 
 ## Objective
-Extend SECNA with a reproducible experiment turning GitHub activity graphs into geometric embeddings through numerical force simulation, without using text semantics in the initial graph geometry. Compare against SECNA's existing semantic map rather than replacing it.
+Extend SECNA with an experiment converting GitHub activity graphs into geometric embeddings through numerical simulation. Use real data from the existing SECNA LangChain pull-request corpus. The graph geometry is independent of textual semantics; compare it with the existing semantic geometry later.
 
-## Plan
-1. Reuse the existing LangChain pull-request extraction and cache; extend from three months to one year, using date windows and respecting API limits. Begin with the existing corpus to validate the pipeline.
-2. Choose a simple in-memory graph representation. Candidate: NetworkX MultiDiGraph with typed nodes/edges; no external database. Benchmark memory and runtime before committing to it.
-3. Define a separate graph-schema intent: PRs, contributors, repositories first; source/target branches, reviewers, comments and changed files as optional enrichment. Distinguish missing metadata from zero activity. Use stable IDs, timestamps, typed edges and raw activity counters. Keep bots identifiable. Node activity (contributions, reviews, changes) is separate from edge weights; popularity is not automatically authority.
-4. Define simulation tests: uniform baseline, weighted edges, intrinsic node charge/repulsion and inertial mass independently; test convergence, sensitivity, reproducibility, neighborhood quality and scalability. Mass alone need not change equilibrium. Begin in 3D; explore higher-dimensional embeddings separately. Compare semantic vs graph neighborhoods, using held-out interactions where appropriate. Use sparse edges and approximate repulsion for larger graphs; avoid assuming all-pairs simulation scales to a year of data.
-5. Build an interactive web-based 3D constellation viewer consistent with SECNA's existing presentation. Candidate: 3d-force-graph (Three.js/WebGL), https://vasturiano.github.io/3d-force-graph/ ; demo https://vasturiano.github.io/3d-force-graph/example/large-graph/ . Dark background, luminous particles, optional links, colors by node type, configurable node size by measured activity, camera orbit/zoom, selection and neighborhood inspection. Show numerical simulation evolution with pause/replay and time snapshots. Separate numerical simulation from renderer: export node IDs, coordinates and optional snapshots as JSON; disable renderer's own forces when showing precomputed coordinates. Use progressive filtering/aggregation for large graphs. A 3D projection of higher-dimensional embeddings must be explicitly labeled as a projection. Render and simulation are separate deliverables.
+## Work plan
+
+### 1. Data and graph implementation
+- Reuse the SECNA notebook, extraction and cache. Validate on the existing three-month corpus, then extend to one year of pull requests.
+- Choose a simple, lightweight, in-memory graph implementation, suitable for local experiments and reproducible notebooks. Evaluate simplicity, memory and scale before selecting a technology. No external graph database or service required.
+
+### 2. Graph schema intent
+- Write a dedicated intent defining what enters the graph and why, before implementing the schema.
+- Initial scope: pull requests, contributors and repositories; evaluate branches, reviewers and changed files as additional entities or relations. Distinguish source/target branches and repository identity.
+- Define typed relations, stable identifiers, timestamps and measurable intrinsic node properties derived from activity history. Keep node properties distinct from edge weights. Do not assume that activity is equivalent to authority.
+- Document extraction costs, missing data and bot handling. Decide scope incrementally rather than enriching everything upfront.
+
+### 3. Numerical simulation intent and experiments
+- Define a standalone numerical simulation consuming the graph and producing coordinates for each node. Investigate repulsion between particles and attraction/restoring forces along relations, with configurable intrinsic node properties and link properties.
+- Start with a uniform baseline, then isolate the influence of intrinsic node properties and edge weights; measure convergence, sensitivity, repeatability, computational cost and neighborhood quality. Treat inertial mass and equilibrium-changing properties separately.
+- Begin with small real subsets, then scale to the full corpus. Decide dimensionality and numerical methods during this stage; support higher-dimensional embeddings as a research direction.
+- Define a reproducible output contract containing stable node IDs, coordinates, dimensionality, parameters, and optional iteration/time snapshots. Keep coordinates as an independent artifact usable by downstream analysis or rendering.
+
+### 4. Independent web-based 3D rendering intent
+- Design a separate browser-based interactive 3D viewer inspired by the existing SECNA constellation presentation: dark background, luminous particles, optional edges, camera navigation and node inspection.
+- The viewer consumes exported coordinates and metadata. It must not calculate, alter or impose its own graph layout or physical forces. Optional animation replays coordinates produced by the numerical simulation; it is not a second simulation.
+- Provide a clearly identified projection when displaying higher-dimensional coordinates in 3D. Explore filtering and aggregation for larger datasets.
+- Select rendering technology only when this intent is developed.
+
+### 5. Evaluation and synthesis
+- Compare the graph geometry against the existing SECNA semantic geometry, including neighborhoods and emerging communities; investigate what each reveals independently.
+- Record experimental results and limitations. Preserve the ability to reproduce each run and render the same coordinates independently.
 
 ## Deliverables
-Graph schema intent; extraction and graph construction notebook/tests; numerical simulation benchmark; standalone HTML/WebGL viewer; reproducible comparison with SECNA baseline. No production service, external graph database or LLM required for initial graph simulation.
+Separate intents for graph schema, numerical experiments and rendering; a reproducible data extraction and graph pipeline; numerical simulation with exported coordinates; independent web-based 3D viewer; experimental report.
 
-## Status
-Planning only. Tool choices are provisional; no implementation or benchmark results yet.
+## Status and scope
+Planning only. No technology selection, implementation, extraction run, simulation or benchmark is authorized by this plan alone. The simulation and the renderer are independent components connected only by the coordinate and metadata contract.
