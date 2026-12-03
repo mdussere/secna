@@ -3,8 +3,8 @@ GitHub over three months, embedded on the CPU with a local model (LaBSE) — no 
 
 Run it on its own — not in the same pytest call as test_secna.py, whose cells it reuses:
 
-  pytest -s test_secna_langchain.py
-  pytest -s test_secna_langchain.py -k cluster
+  uv run pytest -s tests/secna/test_secna_langchain.py
+  uv run pytest -s tests/secna/test_secna_langchain.py -k cluster
 """
 
 import os

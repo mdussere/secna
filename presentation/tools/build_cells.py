@@ -1,7 +1,7 @@
 """Build presentation/nb_cells.js — the stage notebook's cells, cut from its display source.
 
 The talk's pseudo-Jupyter (Part 2) shows presentation/nb_display.py: a simplified copy of the
-repository's notebook (notebook/test_secna.py + test_secna_langchain.py), written for the screen. The
+repository's notebook (tests/secna/test_secna.py + test_secna_langchain.py), written for the screen. The
 repository's notebook is the one that ran and stays unchanged. This script cuts the display source at
 its "# ── Notebook cell: <id>" markers and writes the cells as JSON; the module docstring before the
 first marker is not shown. Three blank lines or more become one, as in a notebook.

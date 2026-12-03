@@ -4,8 +4,8 @@ Everything lives in one table, `corpus.parquet`: the extraction creates it, then
 it, drops the columns it is about to write (so a step can be re-run on its own), adds them, and
 writes the same file back. Run in order:
 
-  pytest -s test_secna.py                  # every step
-  pytest -s test_secna.py -k summarise     # one step
+  uv run pytest -s tests/secna/test_secna.py                  # every step
+  uv run pytest -s tests/secna/test_secna.py -k summarise     # one step
 """
 
 import json

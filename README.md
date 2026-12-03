@@ -78,15 +78,19 @@ skips it), E about 11 minutes on a laptop's CPU, then C in seconds, N (100 calls
 For a quick try, set one repository and one month in the *Configuration* cell. To run it on your own code, put
 your organisation or repository in `REPOS`.
 
-**The full version.** `test_secna.py` and `test_secna_langchain.py` are the notebook as it actually ran, written
-as pytest cells (one test per cell, every output cached on disk), with the checks and extra cells the talk draws
-on: who opens the pull requests, the unexpected cluster, routing the next day's pull requests. `test_secna.py`
-is configured by default on seven public GitLab repositories (embedded through the API: about $3).
+**The full version.** [`tests/secna/`](tests/secna/) holds `test_secna.py` and `test_secna_langchain.py`, the
+notebook as it actually ran, written as pytest cells (one test per cell, every output cached on disk under
+`tests/secna/data/`), with the checks and extra cells the talk draws on: who opens the pull requests, the unexpected
+cluster, routing the next day's pull requests. `test_secna.py` is configured by default on seven public GitLab
+repositories (embedded through the API: about $3). Its environment is managed with [uv](https://docs.astral.sh/uv/),
+from the repository's root:
 
 ```bash
-cp ../env.template ../.env                       # then fill SECNA_API_KEY
-.venv/bin/pytest -s test_secna_langchain.py      # the LangChain run
-.venv/bin/pytest -s test_secna_langchain.py -k cluster   # one cell
+uv sync                                                       # the environment, from pyproject.toml and uv.lock
+uv sync --group embed                                         # + the local embedding model of the LangChain run (torch, CPU)
+cp env.template .env                                          # then fill SECNA_API_KEY (and GITHUB_TOKEN)
+uv run pytest -s tests/secna/test_secna_langchain.py          # the LangChain run
+uv run pytest -s tests/secna/test_secna_langchain.py -k cluster   # one cell
 ```
 
 ## The repository
@@ -94,7 +98,9 @@ cp ../env.template ../.env                       # then fill SECNA_API_KEY
 | Folder | What |
 |---|---|
 | [`presentation/`](presentation/) | The presentation: one HTML page, played live step by step. `index.html`, its scripts (`js/`), the run's data (`data.js`), the stage notebook (`nb_display.py` → `nb_cells.js`). |
-| [`notebook/`](notebook/) | The SECNA notebook (`secna.ipynb`), and its full version as pytest cells. |
+| [`notebook/`](notebook/) | The SECNA notebook (`secna.ipynb`). |
+| [`tests/`](tests/) | Everything that runs, as pytest: the notebook's full version (`tests/secna/`), and one folder per workline. |
+| [`worklines/`](worklines/) | Ongoing work, one folder per workline: its plan and its docs. |
 | [`.devcontainer/`](.devcontainer/) | The notebook's environment for GitHub Codespaces. |
 | [`voice/`](voice/) | The narrated version's voice, in French and in English: the texts (`texts/`), one segment per pause, and the local text-to-speech scripts. |
 | [`BIBLIO.md`](BIBLIO.md) | Every source the talk relies on. |

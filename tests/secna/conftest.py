@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 
 @pytest.fixture(scope="session", autouse=True)
 def env():
-    load_dotenv(pathlib.Path(__file__).resolve().parents[1] / ".env", override=False)
+    load_dotenv(pathlib.Path(__file__).resolve().parents[2] / ".env", override=False)
     secret = os.getenv("SECNA_SECRET_NAME")
     if not os.getenv("SECNA_API_KEY") and secret:
         import boto3

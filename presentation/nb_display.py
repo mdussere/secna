@@ -1,6 +1,6 @@
 """SECNA on three months of LangChain pull requests: the copy shown on screen during the talk.
 
-A simplified copy of notebook/test_secna.py + test_secna_langchain.py for a room of non-specialists:
+A simplified copy of tests/secna/test_secna.py + test_secna_langchain.py for a room of non-specialists:
 GitHub only, the embedding local only, plain LLM calls, no resuming, no checks. The repository's
 notebook is the one that ran (25 October 2026) and stays unchanged; the outputs shown on screen are
 that run's. tools/build_cells.py cuts this file at its "# ── Notebook cell:" markers into nb_cells.js.
