@@ -1,0 +1,57 @@
+[project]
+name = "secna"
+version = "0.0.0"
+description = "SECNA (Summarise · Embed · Cluster · Name · Aggregate): the talk's material, and the work that follows it."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+# The test runner, shared by every folder under tests/.
+dev = [
+    "pytest",
+]
+# tests/secna/: the SECNA notebook as pytest cells. The same packages as notebook/requirements.txt,
+# which stays as it is for Colab and Codespaces. The local embedding model (E with LaBSE) is in `embed`.
+secna = [
+    "pandas",
+    "pyarrow",
+    "numpy",
+    "scikit-learn",
+    "matplotlib",
+    "requests",
+    "tiktoken",
+    "openai",
+    "tqdm",
+    "python-dotenv",
+    "boto3",
+]
+# E on the CPU with a local model (tests/secna/test_secna_langchain.py). Not installed by default: it brings
+# torch. `uv sync --group embed` when the embeddings are needed. torch is named here so that the CPU wheel is used.
+embed = [
+    "sentence-transformers",
+    "torch",
+]
+# tests/graph-to-vec/: filled one library at a time, as the tests need them.
+graph-to-vec = [
+    "networkx>=3.7",
+    "plotly>=7.2.0",
+]
+# skills/shared-chat-discussion/: the shared-chat scraper.
+scrape = [
+    "playwright",
+]
+
+[tool.uv]
+# The repository is a collection of tests and material, not an installable package.
+package = false
+default-groups = ["dev", "secna", "graph-to-vec"]
+
+# torch for the CPU, as in the Codespaces image: the default Linux wheel carries CUDA, gigabytes for nothing here.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

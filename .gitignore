@@ -221,8 +221,11 @@ __marimo__/
 
 # --- secna ---
 .DS_Store
-# The notebook's downloaded corpora and outputs
+# The notebook's downloaded corpora and outputs, and the tests' (tests/<subject>/data/)
 notebook/data/
+tests/*/data/
+# Worklines' local data (clones, extractions): never committed
+worklines/*/data/
 # The presentation: builds, renders and local tools (the narrated videos are rebuilt, never committed)
 presentation/node_modules
 presentation/dist/
@@ -239,5 +242,6 @@ voice/models/
 voice/listen*.html
 # Local only
 CLAUDE.local.md
-.claude/
+.claude/*
+!.claude/skills/
 commits/
